@@ -1,4 +1,4 @@
-package com.learn.oauth.configs;
+package com.learn.oauth.models;
 
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;

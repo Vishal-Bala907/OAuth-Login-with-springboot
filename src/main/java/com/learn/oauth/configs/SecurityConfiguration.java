@@ -13,6 +13,8 @@ public class SecurityConfiguration {
 
 	@Autowired
 	private JwtAuthenticationFilter authenticationFilter;
+	@Autowired
+	private OAuth2SuccessHandler auth2SuccessHandler;
 
 	@Bean
 	SecurityFilterChain filterChain(HttpSecurity httpSecurity) throws Exception {
@@ -23,7 +25,7 @@ public class SecurityConfiguration {
 		httpSecurity.authorizeHttpRequests(http -> http.requestMatchers("/auth/**", "/oauth2/**").permitAll()
 				.requestMatchers(HttpMethod.OPTIONS).permitAll().anyRequest().authenticated());
 
-		httpSecurity.oauth2Login(oauth -> oauth.successHandler(new OAuth2SuccessHandler()));
+		httpSecurity.oauth2Login(oauth -> oauth.successHandler(auth2SuccessHandler));
 		httpSecurity.addFilterBefore(authenticationFilter, UsernamePasswordAuthenticationFilter.class);
 
 		return httpSecurity.build();
